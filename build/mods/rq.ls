@@ -1,0 +1,31 @@
+module rq;
+import ls_platform;
+import lexer;
+import as_reg;
+import as_enc;
+import as_decode;
+open ls_bit64 main:(ls_bit64)argc,argv:(ls_bit64)argv{
+    ls_arena_init:67108864;
+    asm_setup:;
+    as_cur_op_set:"movq", l:4;
+    clear_ab:;
+    clear_ow:;
+    ls_bit64 nm = ls_alloc:8;
+    ls_plat_store1:(nm+0), v:114;
+    ls_plat_store1:(nm+1), v:98;
+    ls_plat_store1:(nm+2), v:112;
+    ls_plat_store1:(nm+3), v:0;
+    ls_bit64 *o[] = nm;
+    ls_plat_write:2, buf:"o0=", n:3;
+    ls_bit64 oo0 = o[0];
+    ls_plat_write:2, buf:oo0, n:3;
+    ls_plat_write:2, buf:" nm=", n:4;
+    ls_plat_write:2, buf:nm, n:3;
+    ls_bit64 x = lsa_set_operand:nm, slot:0;
+    ls_bit64 bb = ls_alloc:12;
+    ls_plat_store1:(bb+0), v:(48+a_kind_g:);
+    ls_plat_store1:(bb+1), v:(48+a_reg_g:);
+    ls_plat_store1:(bb+2), v:10;
+    ls_plat_write:2, buf:bb, n:3;
+    return 0;
+}
